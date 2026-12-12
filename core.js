@@ -9,7 +9,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
-  const APP_VERSION = '1.5.0';
+  const APP_VERSION = '1.6.0';
   const STORAGE_KEY = 'fff-app-v1';
   const GOALS = ['Function', 'Freedom', 'Fitness', 'Integral'];
   const THEMES = ['alba', 'tierra'];
@@ -36,6 +36,7 @@
       sample: false,
       migrated: false,
       shopping: [],
+      avatar: defaultAvatar(),
       log: {},
       profile: { edad: null, estatura: null, sexo: null, actividad: null, sinCalorias: false },
       records: { peso: [], cintura: [] },
@@ -92,6 +93,7 @@
     out.groups = normalizeGroups(s.groups);
     out.units = s.units === 'imperial' ? 'imperial' : 'metric';
     out.emergency = normalizeEmergency(s.emergency);
+    out.avatar = normalizeAvatar(s.avatar);
     out.a11y = { contrast: Boolean(s.a11y && s.a11y.contrast), bigText: Boolean(s.a11y && s.a11y.bigText) };
     out.log = {};
     if (s.log && typeof s.log === 'object') {
@@ -441,6 +443,115 @@
     return (Array.isArray(raw) ? raw : []).filter((g) => g && normalizeGroupCode(g.code) && typeof g.memberId === 'string' && typeof g.token === 'string')
       .slice(0, 10).map((g) => ({ code: normalizeGroupCode(g.code), name: String(g.name || '').slice(0, 40), alias: String(g.alias || '').slice(0, 20), memberId: g.memberId.slice(0, 40), token: g.token.slice(0, 80) }));
   }
+
+
+  /* ================= Aguacatito · ávatar, puntos de por vida y clóset =================
+   * El ávatar es cosmético: se desbloquea con puntos de constancia (mismas
+   * reglas y topes diarios que el ranking). Nada depende del peso ni de medidas. */
+  function dayPoints(day) {
+    if (!day) return 0;
+    const m = Math.max(0, Number(day.mins) || 0), ss = Array.isArray(day.sessions) ? day.sessions.length : 0;
+    return Math.min(m, POINTS.maxMinsDay) * POINTS.perMin + Math.min(ss, POINTS.maxSessionsDay) * POINTS.perSession
+      + ((Number(day.water) || 0) >= 8 ? POINTS.waterDay : 0);
+  }
+  function lifetimePoints(log) {
+    return Object.values(log || {}).reduce((sum, d) => sum + dayPoints(d), 0);
+  }
+  const AVATAR_SLOTS = [
+    { id: 'color', name: 'Variedad' }, { id: 'face', name: 'Carita' }, { id: 'hat', name: 'Cabeza' },
+    { id: 'eyes', name: 'Lentes' }, { id: 'top', name: 'Ropa' }, { id: 'acc', name: 'Accesorio' },
+  ];
+  const AVATAR_ITEMS = {
+    color: [
+      { id: 'laguna', name: 'Laguna', cost: 0, skin: '#104F55', flesh: '#B2D0BC', cream: '#F4FDD9' },
+      { id: 'hass', name: 'Hass', cost: 0, skin: '#2E3B1F', flesh: '#C9DD8F', cream: '#F1F7D2' },
+      { id: 'lima', name: 'Lima', cost: 0, skin: '#4F7F2A', flesh: '#D3E9A0', cream: '#F6FBE0' },
+      { id: 'dorado', name: 'Dorado', cost: 150, skin: '#8C6A1C', flesh: '#EBD48A', cream: '#FBF3D2' },
+      { id: 'rosa', name: 'Rosa', cost: 250, skin: '#8E3F5A', flesh: '#F0C4CF', cream: '#FCEFF2' },
+      { id: 'noche', name: 'Noche', cost: 400, skin: '#22223A', flesh: '#A9B4E0', cream: '#E9ECFA' },
+    ],
+    face: [
+      { id: 'feliz', name: 'Feliz', cost: 0 }, { id: 'sereno', name: 'Tranqui', cost: 0 }, { id: 'risa', name: 'Con todo', cost: 0 },
+      { id: 'guino', name: 'Guiño', cost: 40 }, { id: 'decidido', name: 'Decidido', cost: 60 }, { id: 'amor', name: 'Enamorado', cost: 120 },
+    ],
+    hat: [
+      { id: 'ninguno', name: 'Nada', cost: 0 }, { id: 'brote', name: 'Brote', cost: 0 }, { id: 'banda', name: 'Banda', cost: 30 },
+      { id: 'gorra', name: 'Gorra', cost: 60 }, { id: 'gorro', name: 'Gorro', cost: 90 }, { id: 'corona', name: 'Corona', cost: 300 },
+    ],
+    eyes: [
+      { id: 'ninguno', name: 'Nada', cost: 0 }, { id: 'redondos', name: 'Redondos', cost: 50 },
+      { id: 'sol', name: 'De sol', cost: 80 }, { id: 'deporte', name: 'Deportivos', cost: 120 },
+    ],
+    top: [
+      { id: 'ninguno', name: 'Nada', cost: 0 }, { id: 'playera', name: 'Playera FFF', cost: 0 }, { id: 'tank', name: 'Tank', cost: 40 },
+      { id: 'sudadera', name: 'Sudadera', cost: 100 }, { id: 'jersey', name: 'Jersey', cost: 180 },
+    ],
+    acc: [
+      { id: 'ninguno', name: 'Nada', cost: 0 }, { id: 'botella', name: 'Botella', cost: 0 }, { id: 'pesita', name: 'Pesita', cost: 50 },
+      { id: 'toalla', name: 'Toalla', cost: 70 }, { id: 'audifonos', name: 'Audífonos', cost: 110 }, { id: 'medalla', name: 'Medalla', cost: 500 },
+    ],
+  };
+  const avatarItem = (slot, id) => (AVATAR_ITEMS[slot] || []).find((i) => i.id === id) || null;
+  function defaultAvatar() {
+    return { ready: false, name: '', color: 'laguna', face: 'feliz', hat: 'brote', eyes: 'ninguno', top: 'playera', acc: 'ninguno', owned: [], spent: 0, bonus: 0, seenCheers: [] };
+  }
+  function normalizeAvatar(raw) {
+    const a = raw && typeof raw === 'object' ? raw : {}, out = defaultAvatar();
+    out.ready = Boolean(a.ready);
+    out.name = String(a.name || '').replace(/[<>]/g, '').slice(0, 20);
+    out.owned = (Array.isArray(a.owned) ? a.owned : []).filter((k) => typeof k === 'string' && avatarItem(...k.split(':'))).slice(0, 80);
+    out.owned = [...new Set(out.owned)];
+    out.spent = Math.max(0, Math.round(Number(a.spent) || 0));
+    out.bonus = Math.max(0, Math.min(100000, Math.round(Number(a.bonus) || 0)));
+    out.seenCheers = (Array.isArray(a.seenCheers) ? a.seenCheers : []).filter((x) => typeof x === 'string').slice(-200);
+    for (const { id: slot } of AVATAR_SLOTS) {
+      const it = avatarItem(slot, a[slot]);
+      if (it && (it.cost === 0 || out.owned.includes(slot + ':' + it.id))) out[slot] = it.id;
+    }
+    return out;
+  }
+  const ownsItem = (av, slot, id) => { const it = avatarItem(slot, id); return Boolean(it) && (it.cost === 0 || av.owned.includes(slot + ':' + id)); };
+  function wallet(log, av) {
+    const earned = lifetimePoints(log) + (av ? av.bonus : 0);
+    const balance = Math.max(0, earned - (av ? av.spent : 0));
+    // Nivel n requiere 50·n·(n−1) puntos ganados: 0, 100, 300, 600, 1000…
+    let level = 1; while (50 * (level + 1) * level <= earned) level++;
+    const from = 50 * level * (level - 1), to = 50 * (level + 1) * level;
+    return { earned, balance, level, from, to, progress: Math.min(1, (earned - from) / (to - from)) };
+  }
+  /** Compra (si alcanza) y equipa. Devuelve { avatar } o { error }. */
+  function buyItem(av, slot, id, balance) {
+    const it = avatarItem(slot, id);
+    if (!it) return { error: 'Ese artículo no existe.' };
+    const next = normalizeAvatar(av);
+    if (!ownsItem(next, slot, id)) {
+      if (balance < it.cost) return { error: `Te faltan ${it.cost - balance} puntos.` };
+      next.owned.push(slot + ':' + id); next.spent += it.cost;
+    }
+    next[slot] = id;
+    return { avatar: next };
+  }
+  /** Regalo de bienvenida de Huesito: una prenda de pago sin costo (solo una vez). */
+  function grantItem(av, slot, id) {
+    const next = normalizeAvatar(av);
+    if (avatarItem(slot, id) && !next.owned.includes(slot + ':' + id)) next.owned.push(slot + ':' + id);
+    next[slot] = id;
+    return next;
+  }
+  /** Configuración pública que se comparte con el grupo (solo ids de prendas). */
+  const publicAvatar = (av) => { const o = {}; AVATAR_SLOTS.forEach(({ id }) => { o[id] = av[id]; }); return o; };
+
+  /* Ánimos y regalos entre amigos (estilo «choca esos cinco»). Cuestan puntos
+   * a quien regala y suman al clóset de quien recibe; no cambian el ranking. */
+  const GIFTS = [
+    { id: 'agua', name: 'Agua de coco', cost: 5, icon: '🥥' }, { id: 'fresa', name: 'Fresa', cost: 5, icon: '🍓' },
+    { id: 'cinco', name: 'Choca esos cinco', cost: 10, icon: '🙌' }, { id: 'fuego', name: 'Racha en llamas', cost: 15, icon: '🔥' },
+    { id: 'trofeo', name: 'Trofeo', cost: 25, icon: '🏆' },
+  ];
+  const CHEERS = [
+    '¡Vas increíble esta semana!', '¡No sueltes la racha!', '¡Hoy toca moverse, vamos juntos!',
+    '¡A hidratarse! 💧', '¡Qué orgullo verte avanzar!', 'Descansar también es entrenar 🌙',
+  ];
 
   /* ================= Lista de compras · categorías ================= */
   const SHOP_CATS = [
@@ -833,6 +944,6 @@
     normalizeRecords, normalizeProfile, normalizeObjectives, latestRecord, weeklyMinutes,
     hasHistory, missingData, confidenceFor, computeProposal, classifyAdjust,
     conservativeAlternatives, impactOf, newObjective, trainingDays,
-    cleanPhone, normalizeEmergency, sosMessage, toDisplayW, toDisplayL, fromDisplayW, fromDisplayL, unitW, unitL, encryptBackup, decryptBackup, POINTS, weekStart, weeklyPoints, normalizeGroupCode, formatGroupCode, normalizeGroups, SHOP_CATS, shopCategory, CONDITIONS, ALLERGENS, BIBLIO, emptyHealth, normalizeHealth, healthGaps, clinicalRules, bodyIndexes
+    cleanPhone, normalizeEmergency, sosMessage, toDisplayW, toDisplayL, fromDisplayW, fromDisplayL, unitW, unitL, encryptBackup, decryptBackup, POINTS, weekStart, weeklyPoints, dayPoints, lifetimePoints, AVATAR_SLOTS, AVATAR_ITEMS, avatarItem, defaultAvatar, normalizeAvatar, ownsItem, wallet, buyItem, grantItem, publicAvatar, GIFTS, CHEERS, normalizeGroupCode, formatGroupCode, normalizeGroups, SHOP_CATS, shopCategory, CONDITIONS, ALLERGENS, BIBLIO, emptyHealth, normalizeHealth, healthGaps, clinicalRules, bodyIndexes
   };
 });

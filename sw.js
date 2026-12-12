@@ -1,5 +1,5 @@
 /* FFF service worker — app shell offline cache. Bump CACHE when you ship changes. */
-const CACHE = 'fff-v1.5.2';
+const CACHE = 'fff-v1.1.0-a98270ea';
 const ASSETS = [
   './index.html',
   './core.js',

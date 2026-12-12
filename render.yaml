@@ -1,0 +1,19 @@
+# Render Blueprint: sirve la app y la API (grupos/ranking y Alexa) desde el mismo servidor Node.
+services:
+  - type: web
+    name: fff-app
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: FFF_TRUST_PROXY
+        value: "1"
+      - key: FFF_CORS_ORIGINS
+        value: https://isabellapm.github.io
+      - key: FFF_SKILL_KEY
+        sync: false
