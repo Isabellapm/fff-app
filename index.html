@@ -7,7 +7,7 @@
 <meta name="description" content="FFF. · Function Freedom Fitness — movimiento funcional, nutrición simple y progreso real, funciona sin conexión." />
 <meta name="theme-color" content="#104F55" />
 <!-- Servidor de grupos y Alexa. Vacío = mismo origen (server.js). En la app nativa pon la URL pública, p. ej. https://api.tudominio.com -->
-<meta name="fff-api" content="" />
+<meta name="fff-api" content="https://fff-app-f7io.onrender.com" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -531,15 +531,105 @@
 
   /* ======== Inicio v2 · calendario protagonista, accesos compactos ======== */
   .view.home.active { display: flex; flex-direction: column; gap: 14px; min-height: 100%; }
-  .hhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-  .hdate { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 6px; }
-  .home .big { font-size: clamp(44px, 13vw, 76px); padding-top: 0; }
-  .home .big + .sub { margin-top: 8px; }
-  .hav { width: 56px; height: 56px; border-radius: 50%; padding: 3px; background: var(--bg); box-shadow: 0 0 0 2px var(--salvia), 0 10px 24px -10px rgba(16,79,85,.6); flex-shrink: 0; transition: transform .15s; position: relative; }
-  .hav span { width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center; background: var(--laguna); color: var(--alba); font-family: var(--display); font-size: 26px; font-weight: 600; line-height: 1; }
-  .hav::after { content: ''; position: absolute; right: 1px; bottom: 2px; width: 13px; height: 13px; border-radius: 50%; background: var(--salvia); border: 2.5px solid var(--bg); }
-  [data-theme="tierra"] .hav span { background: var(--salvia); color: var(--tierra); }
-  .hav:active { transform: scale(.94); }
+  .hhead { display: flex; flex-direction: column; gap: 2px; }
+  .hbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .btn[hidden] { display: none; }
+  .hdate { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+  .hgear { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); background: var(--surface); border: 1px solid var(--line); flex-shrink: 0; }
+  .hgear svg { width: 18px; height: 18px; }
+  .hmain { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px; }
+  .htx { min-width: 0; }
+  .hello { font-family: var(--display); font-weight: 500; font-size: clamp(36px, 10.5vw, 64px); line-height: 1; letter-spacing: -.01em; white-space: nowrap; color: var(--ink); margin: 2px 0 0; }
+  .hello em { font-style: italic; }
+  .htx .sub { margin-top: 6px; font-size: 14px; }
+  .hlvl { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; width: min(100%, 210px); padding: 9px 12px 10px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); text-align: left; color: var(--ink); }
+  .hlvl .hlt { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; gap: 8px; }
+  .hlvl .hlt b { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+  .hlvl .hlt span span { font-family: var(--display); font-size: 18px; font-weight: 600; }
+  .hlvl i { display: block; height: 5px; border-radius: 5px; background: var(--track); overflow: hidden; }
+  .hlvl u { display: block; height: 100%; background: var(--accent); border-radius: 5px; transition: width .4s; }
+  .hav { position: relative; width: clamp(118px, 34vw, 168px); aspect-ratio: 120 / 140; flex-shrink: 0; transition: transform .15s; }
+  .hav::before { content: ''; position: absolute; left: 6%; right: 6%; top: 12%; bottom: 6%; border-radius: 50%; background: radial-gradient(circle at 50% 45%, var(--salvia) 0%, rgba(178,208,188,.35) 62%, transparent 72%); }
+  .hav-svg, .hav-svg svg { position: relative; display: block; width: 100%; height: 100%; }
+  .hav:active { transform: scale(.95); }
+  .hav .hbub { display: none; position: absolute; top: 2px; left: -14px; background: var(--laguna); color: var(--alba); font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 12px 12px 12px 3px; box-shadow: 0 6px 16px -8px rgba(16,79,85,.8); animation: bob 2.4s ease-in-out infinite; }
+  .hav.fresh .hbub { display: block; }
+  @keyframes bob { 50% { transform: translateY(-3px); } }
+  [data-theme="tierra"] .hav .hbub { background: var(--salvia); color: var(--tierra); }
+
+  /* ======== Clóset del aguacatito ======== */
+  .closet .head { padding-bottom: 14px; }
+  .clstage { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
+  .clstage .clav { width: 116px; aspect-ratio: 120/140; flex-shrink: 0; background: radial-gradient(circle at 50% 55%, rgba(244,253,217,.22), transparent 66%); }
+  .clstage .clav svg { width: 100%; height: 100%; display: block; }
+  .clstage h2 { margin: 0 0 4px; font-size: 32px; }
+  .clstage p { font-size: 13px; opacity: .85; }
+  .clstage p b { font-family: var(--display); font-size: 20px; }
+  .cltabs { display: flex; gap: 6px; overflow-x: auto; padding: 12px 20px 4px; scrollbar-width: none; flex-shrink: 0; }
+  .cltabs button { padding: 8px 13px; border-radius: 999px; border: 1.5px solid var(--line); font-size: 13px; font-weight: 600; white-space: nowrap; background: var(--surface); color: var(--ink); }
+  .cltabs button.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .clgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding-top: 10px; }
+  .clit { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 6px 10px; border-radius: 18px; background: var(--surface); border: 1.5px solid var(--line); color: var(--ink); position: relative; }
+  .clit .clsv { width: 100%; max-width: 92px; aspect-ratio: 1; display: grid; place-items: center; }
+  .clit .clsv svg { width: 100%; height: 100%; }
+  .clit b { font-size: 12.5px; } .clit small { font-size: 11px; color: var(--ink-2); }
+  .clit.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .clit.on small { color: var(--accent); font-weight: 700; }
+  .clit.locked .clsv { opacity: .55; filter: saturate(.6); }
+  .clit.sel { border-color: var(--ink); border-style: dashed; }
+  .closet .foot { display: flex; flex-direction: column; gap: 8px; }
+  .clhow { margin-top: 16px; }
+
+  /* ======== Huesito ======== */
+  .hues { background: var(--bg); }
+  .hues .hshead { display: flex; align-items: center; gap: 12px; padding: calc(16px + env(safe-area-inset-top)) 20px 8px; }
+  .hues .hshead .dots { display: flex; gap: 4px; flex: 1; } .hues .hshead .dots i { flex: 1; height: 4px; border-radius: 4px; background: var(--track); } .hues .hshead .dots i.on { background: var(--accent); }
+  .hues .hshead button { width: 34px; height: 34px; border-radius: 50%; background: var(--track); color: var(--ink); font-size: 18px; }
+  .hsstage { position: relative; display: flex; justify-content: center; align-items: flex-end; padding: 0 24px; height: clamp(150px, 26vh, 220px); flex-shrink: 0; overflow: hidden; }
+  .hsstage .hsav { height: 100%; width: auto; aspect-ratio: 120/140; background: radial-gradient(circle at 50% 60%, var(--salvia), transparent 64%); }
+  .hsstage .hsav svg, .hsstage .hsface svg { width: 100%; height: 100%; display: block; }
+  .hsstage .hsface { position: absolute; right: 22px; bottom: 6px; width: 70px; height: 80px; animation: bob 2.6s ease-in-out infinite; }
+  .hschat { flex: 1; overflow-y: auto; padding: 12px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .hsb { display: flex; gap: 8px; align-items: flex-end; max-width: 88%; animation: fade .3s ease; }
+  .hsb p { padding: 10px 14px; border-radius: 18px; font-size: 14.5px; line-height: 1.4; }
+  .hsb.them p { background: var(--surface-solid); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+  .hsb.them .hsm { width: 30px; height: 34px; flex-shrink: 0; } .hsb.them .hsm svg { width: 100%; height: 100%; }
+  .hsb.me { align-self: flex-end; } .hsb.me p { background: var(--accent); color: var(--on-accent); border-bottom-right-radius: 4px; }
+  .hsopts { padding: 10px 20px calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); }
+  .hsopts input { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); font-size: 16px; }
+
+  /* ======== Tendencias ======== */
+  .trhero h2 { font-size: 28px; font-weight: 500; line-height: 1.1; margin: 6px 0 8px; } .trhero h2 em { color: var(--accent); }
+  .trhero p { font-size: 13px; margin-bottom: 12px; }
+  .trcard .tri { font-size: 26px; display: grid; place-items: center; }
+  .trcard .trv { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 2px; }
+  .trcard .trv span { font-weight: 500; letter-spacing: 0; text-transform: none; }
+  .trcard s, .trsw s { opacity: .55; }
+  .trbanner { width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px; background: var(--laguna); color: var(--alba); text-align: left; margin-bottom: 6px; }
+  .trbanner .em { font-size: 24px; } .trbanner span:nth-child(2) { flex: 1; } .trbanner b { display: block; font-size: 15px; } .trbanner small { font-size: 12px; opacity: .8; } .trbanner svg { width: 18px; height: 18px; }
+  [data-theme="tierra"] .trbanner { background: var(--salvia); color: var(--tierra); }
+  .trvs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 6px; }
+  .trvs div { padding: 10px 12px; border-radius: 14px; background: var(--track); display: flex; flex-direction: column; }
+  .trvs .ff { background: var(--accent); color: var(--on-accent); }
+  .trvs small { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; opacity: .8; } .trvs b { font-family: var(--display); font-size: 28px; line-height: 1.1; } .trvs span { font-size: 12px; }
+  .trrico, .trsw { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .trrico li { padding-left: 22px; position: relative; font-size: 14px; } .trrico li::before { content: '✓'; position: absolute; left: 0; color: var(--accent); font-weight: 800; }
+  .trsw li { display: flex; flex-direction: column; font-size: 13.5px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); } .trsw li span { font-weight: 600; }
+
+  /* ======== Ánimos y regalos ======== */
+  .lb .av { overflow: hidden; }
+  .lb .av svg { width: 100%; height: 100%; display: block; }
+  .lb .cheer { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); font-size: 16px; flex-shrink: 0; }
+  .gifts { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+  .gifts button { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 10px 6px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); }
+  .gifts button span { font-size: 24px; } .gifts button b { font-size: 12px; } .gifts button small { font-size: 11px; color: var(--ink-2); }
+  .gifts button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .gifts button:disabled { opacity: .4; }
+  .inbox .ibx { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--line); }
+  .inbox .ibx:first-of-type { border-top: 0; }
+  .inbox .ibx .av { width: 40px; height: 40px; border-radius: 50%; background: var(--salvia); overflow: hidden; flex-shrink: 0; display: grid; place-items: center; font-weight: 800; }
+  .inbox .ibx .av svg { width: 100%; height: 100%; }
+  .inbox .ibx p { font-size: 13.5px; margin-top: 2px; } .inbox .ibx small { color: var(--accent); font-weight: 700; }
   .hcal { flex: 1 0 auto; display: flex; flex-direction: column; box-shadow: 0 1px 0 var(--line), 0 12px 32px -18px rgba(16,79,85,.35); border-width: 1px; }
   .hcal .ctrack { flex: 1; }
   .hcal .cpage { min-height: 0; padding: 16px 16px 34px; display: flex; flex-direction: column; }
@@ -586,8 +676,15 @@
     <!-- INICIO (sesión iniciada) -->
     <section class="view active home" id="v-hoy">
       <header class="hhead">
-        <div><div class="hdate" id="hdate"></div><h1 class="big" id="hello">Buen<br>Día</h1><p class="sub" id="hello-sub"></p></div>
-        <button class="hav" data-go="perfil" aria-label="Mi perfil"><span id="home-avatar">F</span></button>
+        <div class="hbar"><div class="hdate" id="hdate"></div><button class="hgear" id="home-perfil" data-go="perfil" aria-label="Perfil y ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+        <div class="hmain">
+          <div class="htx">
+            <h1 class="hello" id="hello">Buen día</h1>
+            <p class="sub" id="hello-sub"></p>
+            <button class="hlvl" id="home-lvl" aria-label="Mis puntos y clóset"><span class="hlt"><b id="lvl-n">Nivel 1</b><span><span id="lvl-pts">0</span> pts</span></span><i><u id="lvl-bar"></u></i></button>
+          </div>
+          <button class="hav" id="home-avatar" aria-label="Mi aguacatito"><span class="hav-svg" id="home-avsvg"></span><span class="hbub" id="home-bub">¡Créame!</span></button>
+        </div>
       </header>
       <div class="carousel hcal" role="region" aria-roledescription="carrusel" aria-label="Resumen visual">
         <div class="ctrack" id="ctrack"></div>
@@ -616,7 +713,8 @@
       <div class="zbottom inline" id="rec-tiles">
         <button class="tile primary" data-recv="recetas"><span>Recetas</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19.5A2 2 0 0 1 6 18h13"/><path d="M9 7h6M9 10.5h4"/><path d="M12 14.5c1.2 0 2-.9 2-2 0-1.4-2-3.2-2-3.2s-2 1.8-2 3.2c0 1.1.8 2 2 2z" fill="currentColor" stroke="none" opacity=".35"/></svg></button>
         <button class="tile" data-recv="compras"><span>Compras</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 10.2a1.5 1.5 0 0 0 1.5 1.1h8.3a1.5 1.5 0 0 0 1.4-1.1L21 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg></button>
-        <button class="tile wide" data-recv="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Plan semanal</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v7a2 2 0 0 0 2 2v9M8 3v6M10 3v7a2 2 0 0 1-2 2"/><path d="M17 21V3c-2 1-3.5 3.5-3.5 7 0 2 1.5 3 3.5 3"/></svg></button>
+        <button class="tile" data-recv="plan"><span>Plan semanal</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v7a2 2 0 0 0 2 2v9M8 3v6M10 3v7a2 2 0 0 1-2 2"/><path d="M17 21V3c-2 1-3.5 3.5-3.5 7 0 2 1.5 3 3.5 3"/></svg></button>
+        <button class="tile" data-recv="tendencias"><span>Tendencias</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.2 1.2-3.6 2.4-4.6.3 1.6 1.1 2.6 2.1 3 .1-3.2-.6-5.9.5-8.4z"/></svg></button>
       </div>
       <div id="rec-body" style="margin-top:18px"></div>
     </section>
@@ -725,6 +823,11 @@
         <div class="field">Texto grande <button class="switch" id="sw-big" role="switch" aria-checked="false" aria-label="Texto grande"></button></div>
       </div>
 
+      <h2 class="sec">Mi aguacatito</h2>
+      <div class="card" style="padding-top:2px;padding-bottom:2px">
+        <div class="field"><span>Clóset y puntos<br><span class="muted" style="font-size:12px" id="pf-closet">Ropa y accesorios para tu ávatar</span></span><button class="linkbtn" data-open-closet>Abrir</button></div>
+        <div class="field"><span>Huesito<br><span class="muted" style="font-size:12px">Vuelve a crear tu aguacatito con su ayuda</span></span><button class="linkbtn" data-open-huesito>Platicar</button></div>
+      </div>
       <h2 class="sec">Seguridad y avisos</h2>
       <div class="card" style="padding-top:2px;padding-bottom:2px">
         <div class="field"><span>Bloquear con <span id="bio-name">Face ID o huella</span><br><span class="muted" style="font-size:12px" id="bio-note">Protege tus datos de salud al abrir la app</span></span><button class="switch" id="sw-lock" role="switch" aria-checked="false" aria-label="Bloqueo biométrico"></button></div>
@@ -937,6 +1040,23 @@
   <div class="overlay sheet-wrap" id="grp-sheet">
     <div class="sheet frm" role="dialog" aria-label="Grupo"><div class="grab"></div><div id="gs-body"></div></div>
   </div>
+  <div class="overlay detail closet" id="closet" role="dialog" aria-label="Clóset de tu aguacatito">
+    <div class="head">
+      <button class="back" id="cl-back" aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="clstage"><div class="clav" id="cl-stage"></div><div><div class="eyebrow" style="color:var(--salvia)">Mi aguacatito</div><h2 id="cl-name">Tu aguacatito</h2><p id="cl-meta"></p></div></div>
+    </div>
+    <div class="cltabs" id="cl-tabs" role="tablist"></div>
+    <div class="body"><div class="clgrid" id="cl-grid"></div>
+      <details class="why clhow"><summary>¿Cómo gano puntos?</summary><ul id="cl-how"></ul><p class="muted" style="font-size:11.5px">Tus puntos del clóset se acumulan para siempre; el ranking de grupos se reinicia cada lunes. Gastar puntos en ropa no te baja en el ranking.</p></details>
+    </div>
+    <div class="foot"><button class="btn block" id="cl-buy" hidden>Desbloquear</button><button class="btn ghost block" id="cl-huesito">Hablar con Huesito</button></div>
+  </div>
+  <div class="overlay hues" id="huesito" role="dialog" aria-label="Huesito te ayuda a crear tu aguacatito">
+    <div class="hshead"><div class="dots" id="hs-dots"></div><button id="hs-close" aria-label="Cerrar">×</button></div>
+    <div class="hsstage"><div class="hsav" id="hs-av"></div><div class="hsface" id="hs-face"></div></div>
+    <div class="hschat" id="hs-chat" aria-live="polite"></div>
+    <div class="hsopts" id="hs-opts"></div>
+  </div>
   <div class="overlay lock" id="lock" role="dialog" aria-label="FFF bloqueada">
     <svg viewBox="-14.0 -14.0 390.7 248.0" style="width:220px;color:var(--alba)"><use href="#lockup"/></svg>
     <p style="opacity:.8;margin:18px 0 26px;font-size:14px">Tus datos de salud están protegidos.</p>
@@ -957,6 +1077,8 @@
 </svg>
 
 <script src="core.js"></script>
+<script src="avatar.js"></script>
+<script src="trends.js"></script>
 <script>
 (() => {
   /* ---------------- Data ---------------- */
@@ -1935,7 +2057,7 @@
     const g = S.groups[0], v = g && grpCache[g.code], w = C.weeklyPoints(S.log, new Date());
     const rows = v && v.members ? v.members.slice(0, 4) : [];
     return `<div class="cpage" aria-label="Ranking"><h3><span>Ranking</span><span>${w.points} pts</span></h3>
-      ${rows.length ? `<ol class="lb">${rows.map(m => `<li class="${m.me ? 'me' : ''}"><span class="rk">${m.rank}</span><span class="av">${esc(m.initial)}</span><span class="nm"><b>${esc(m.alias)}</b></span><span class="pt">${m.points}</span></li>`).join('')}</ol>`
+      ${rows.length ? `<ol class="lb">${rows.map(m => `<li class="${m.me ? 'me' : ''}"><span class="rk">${m.rank}</span><span class="av">${m.avatar ? AV.svg(m.avatar, { crop: 'head' }) : esc(m.initial)}</span><span class="nm"><b>${esc(m.alias)}</b></span><span class="pt">${m.points}</span></li>`).join('')}</ol>`
         : `<p class="muted" style="font-size:13px;margin:18px 0 10px;text-align:center">${g ? 'Abre tu grupo para ver el ranking.' : 'Compite con tus amigos cada semana.'}</p>`}
       <p style="text-align:center"><button class="linkbtn" data-go="grupos">${g ? 'Ver grupo' : 'Crear o unirme a un grupo'}</button></p></div>`;
   }
@@ -1955,11 +2077,11 @@
 
   function renderHoy() {
     const h = new Date().getHours();
-    $('#hello').innerHTML = h < 12 ? 'Buen<br>Día' : h < 20 ? 'Buena<br>Tarde' : 'Buena<br>Noche';
+    $('#hello').textContent = h < 12 ? 'Buen día' : h < 20 ? 'Buena tarde' : 'Buena noche';
     const a = S.objectives.find(o => o.status === 'activo');
     $('#hello-sub').textContent = S.name ? `Hola, ${S.name}` : 'Function · Freedom · Fitness';
     $('#hdate').textContent = new Date().toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' });
-    $('#home-avatar').textContent = (S.name || 'F').trim()[0].toUpperCase();
+    paintHomeAvatar();
     const pend = S.shopping.filter(i => !i.done).length, d = day();
     $('#qs-rec').textContent = `${RECIPES.length} recetas · plan semanal`;
     $('#qs-obj').textContent = a ? a.title : 'Crea tu objetivo';
@@ -1976,6 +2098,31 @@
     const b = e.target.closest('[data-recv]'); if (!b) return;
     recView = b.dataset.recv; renderRecetario();
     $('#rec-body').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  const TRENDS = (window.FFFTrends ? window.FFFTrends.TRENDS : []).map(t => { MEALS.push({ name: t.name, kcal: t.kcal, p: t.p, c: t.c, f: t.f }); return { ...t, meal: MEALS.length - 1 }; });
+  function trendCard(t) {
+    const bad = t.alerg.filter(a => S.health.allergies.includes(a));
+    return `<button class="rcard trcard" data-trend="${t.id}"><div class="ico tri" aria-hidden="true">${t.icon}</div><div class="grow">
+      <div class="trv">Viral: ${esc(t.viral)} <span>· ${esc(t.where)}</span></div><div class="t">${esc(t.name)}</div>
+      <div class="s">${t.slot} · ${t.mins} min · ${t.kcal} kcal <s>${t.before}</s> · ${t.p} g proteína</div>
+      ${bad.length ? `<div class="tags"><span class="alg">⚠ ${bad.join(', ')}</span></div>` : ''}</div></button>`;
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-trend]'); if (!b) return;
+    const t = TRENDS.find(x => x.id === b.dataset.trend); if (!t) return;
+    openRecipe = t;
+    const bad = t.alerg.filter(a => S.health.allergies.includes(a)), less = Math.round((1 - t.kcal / t.before) * 100);
+    $('#rs-body').innerHTML = `<div class="eyebrow">${t.icon} Viral en ${esc(t.where)} · ${esc(t.viral)}</div>
+      <h3 class="serif" style="font-size:30px;font-weight:500;line-height:1.1;margin:4px 0 8px">${esc(t.name)}</h3>
+      <div class="tags" style="margin-bottom:10px"><span>${t.kcal} kcal</span><span>P ${t.p} g</span><span>C ${t.c} g</span><span>G ${t.f} g</span><span>${t.mins} min</span><span>${t.por} porc.</span></div>
+      <div class="trvs"><div><small>Original</small><b>${t.before}</b><span>kcal aprox.</span></div><div class="ff"><small>Versión FFF</small><b>${t.kcal}</b><span>${less}% menos</span></div></div>
+      ${bad.length ? `<div class="st block"><span class="i">⛔</span><div><b>Contiene un alérgeno de tu perfil:</b> ${bad.join(', ')}.</div></div>` : ''}
+      <h2 class="sec">Por qué sí sabe rico</h2><ul class="trrico">${t.rico.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <h2 class="sec">Qué cambiamos</h2><ul class="trsw">${t.swaps.map(([a, b2]) => `<li><s>${esc(a)}</s><span>→ ${esc(b2)}</span></li>`).join('')}</ul>
+      <h2 class="sec">Ingredientes</h2><ul class="ing">${t.ing.map(i => `<li><span>${esc(i[0])}</span><small class="muted" style="margin-left:auto">${esc(i[1])}</small></li>`).join('')}</ul>
+      <h2 class="sec">Pasos</h2><ol>${t.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+      <p class="muted" style="font-size:11.5px;margin-top:12px">Valores aproximados por porción. Si tienes una condición de salud, ajusta porciones con tu profesional.</p>`;
+    $('#recipe-sheet').classList.add('open');
   });
   function recipeCard(r) {
     const m = MEALS[r.meal];
@@ -1996,7 +2143,14 @@
     document.querySelectorAll('#rec-tiles [data-recv]').forEach(t => t.classList.toggle('primary', t.dataset.recv === recView));
     const body = $('#rec-body');
     if (recView === 'recetas') {
-      body.innerHTML = `<h2 class="sec">Recetas <small>${RECIPES.length} recetas</small></h2>${RECIPES.map(recipeCard).join('')}`;
+      body.innerHTML = `${TRENDS.length ? `<button class="trbanner" data-recv-go="tendencias"><span class="em" aria-hidden="true">🔥</span><span><b>Virales en redes, versión FFF</b><small>${TRENDS.length} recetas de moda que sí saben rico</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>` : ''}
+        <h2 class="sec">Recetas <small>${RECIPES.length} recetas</small></h2>${RECIPES.map(recipeCard).join('')}`;
+    } else if (recView === 'tendencias') {
+      const upd = new Date((window.FFFTrends?.UPDATED || '2026-12') + '-15').toLocaleDateString('es', { month: 'long', year: 'numeric' });
+      body.innerHTML = `<div class="trhero"><div class="eyebrow">Virales en redes · versión FFF</div><h2 class="serif">Lo que todos están cocinando, <em>pero que sí sabe rico</em></h2>
+        <p class="muted">Recetas que se hicieron virales en TikTok, Instagram y YouTube, rehechas con más proteína y fibra y menos azúcar y grasa, sin perder lo que las hizo irresistibles.</p></div>
+        ${TRENDS.map(trendCard).join('')}
+        <p class="muted" style="font-size:11.5px;margin-top:12px">Selección del equipo FFF, actualizada en ${upd}. No leemos tus redes ni enviamos nada: las tendencias llegan con cada actualización de la app. Valores nutrimentales aproximados por porción (USDA FoodData Central / SMAE).</p>`;
     } else if (recView === 'compras') {
       const pend = S.shopping.filter(i => !i.done).length, done = S.shopping.length - pend;
       const groups = C.SHOP_CATS.map(c => ({ c, items: S.shopping.map((it, idx) => ({ it, idx })).filter(x => x.it.cat === c.id) })).filter(g => g.items.length);
@@ -2495,7 +2649,7 @@
     const w = C.weeklyPoints(S.log, new Date());
     grpErr = '';
     await Promise.all(S.groups.map(async g => {
-      try { grpCache[g.code] = await apiCall('POST', `/api/groups/${g.code}/score`, w, g); }
+      try { grpCache[g.code] = await apiCall('POST', `/api/groups/${g.code}/score`, { ...w, avatar: C.publicAvatar(S.avatar) }, g); creditCheers(grpCache[g.code]); }
       catch (e) {
         if (e.status === 401 || e.status === 404) { grpCache[g.code] = { gone: true }; }
         else grpErr = e.message === 'offline' ? 'No hay conexión con el servidor de grupos. Mostramos lo último que vimos.' : e.message;
@@ -2519,10 +2673,11 @@
     root.innerHTML = `${S.groups.length > 1 ? `<div class="gchips">${S.groups.map(x => `<button data-gsel="${x.code}" class="${x.code === grpSel ? 'on' : ''}">${esc(x.name)}</button>`).join('')}</div>` : ''}
       ${grpErr ? `<div class="st warn"><span class="i">!</span><div>${esc(grpErr)}</div></div>` : ''}
       ${v && v.gone ? `<div class="st block"><span class="i">!</span><div>Este grupo ya no existe o saliste de él. <button class="linkbtn" data-gforget="${g.code}">Quitarlo de la lista</button></div></div>` : ''}
+      ${v && v.inbox && v.inbox.length ? inboxCard(v.inbox) : ''}
       <div class="card"><div class="obj-head"><div><div class="eyebrow">Semana ${rng} · se reinicia el lunes</div><div class="serif" style="font-size:26px;line-height:1.1;margin-top:4px">${esc(g.name)}</div></div>
         <span class="pill">${v && v.members ? `${v.size}/${v.max}` : '…'}</span></div>
-        ${v && v.members ? `<ol class="lb" style="margin-top:10px">${v.members.map(m => `<li class="${m.me ? 'me' : ''} ${m.rank <= 3 ? 'top' : ''}"><span class="rk">${m.rank}</span><span class="av">${esc(m.initial)}</span>
-          <span class="nm"><b>${esc(m.alias)}${m.me ? ' · tú' : ''}</b><small>${plural(m.sessions, 'sesión', 'sesiones')} · ${m.mins} min · ${plural(m.waterDays, 'día', 'días')} de agua</small></span><span class="pt">${m.points}<small>pts</small></span></li>`).join('')}</ol>`
+        ${v && v.members ? `<ol class="lb" style="margin-top:10px">${v.members.map(m => `<li class="${m.me ? 'me' : ''} ${m.rank <= 3 ? 'top' : ''}"><span class="rk">${m.rank}</span><span class="av">${m.avatar ? AV.svg(m.avatar, { crop: 'head' }) : esc(m.initial)}</span>
+          <span class="nm"><b>${esc(m.alias)}${m.me ? ' · tú' : ''}</b><small>${plural(m.sessions, 'sesión', 'sesiones')} · ${m.mins} min · ${plural(m.waterDays, 'día', 'días')} de agua</small></span><span class="pt">${m.points}<small>pts</small></span>${m.me || !m.id ? '' : `<button class="cheer" data-cheer="${esc(m.id)}" data-alias="${esc(m.alias)}" aria-label="Animar a ${esc(m.alias)}">👏</button>`}</li>`).join('')}</ol>`
           : `<p class="muted" style="font-size:13px;margin-top:12px">Cargando ranking…</p>`}
       </div>
       <div class="qgrid" style="margin-top:12px"><button class="qt primary" data-grp="invite"><span class="qi">↗</span><span class="qx"><b>Invitar</b><small>Código ${C.formatGroupCode(g.code)}</small></span></button>
@@ -2882,6 +3037,164 @@
   };
 
   /* ---------------- Boot ---------------- */
+
+  /* ================= Aguacatito · clóset, Huesito, ánimos ================= */
+  const AV = window.FFFAvatar;
+  const wal = () => C.wallet(S.log, S.avatar);
+  function paintHomeAvatar() {
+    const w = wal();
+    $('#home-avsvg').innerHTML = AV.svg(S.avatar, { title: S.avatar.name || 'Tu aguacatito' });
+    $('#home-avatar').classList.toggle('fresh', !S.avatar.ready);
+    $('#home-avatar').setAttribute('aria-label', S.avatar.ready ? `${S.avatar.name || 'Tu aguacatito'} · abrir clóset` : 'Crea tu aguacatito con Huesito');
+    $('#lvl-n').textContent = `Nivel ${w.level}`;
+    $('#lvl-pts').textContent = w.balance;
+    $('#lvl-bar').style.width = Math.round(w.progress * 100) + '%';
+  }
+  $('#home-avatar').onclick = () => (S.avatar.ready ? openCloset() : openHuesito());
+  $('#home-lvl').onclick = () => openCloset();
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-open-closet]')) openCloset();
+    else if (e.target.closest('[data-open-huesito]')) openHuesito();
+  });
+
+  let clSlot = 'color', clPreview = null;
+  function openCloset(slot) {
+    if (slot) clSlot = slot; clPreview = null;
+    const P = C.POINTS;
+    $('#cl-how').innerHTML = `<li>${P.perMin} punto por minuto activo (hasta ${P.maxMinsDay} al día).</li><li>${P.perSession} puntos por sesión completada (hasta ${P.maxSessionsDay} al día).</li><li>${P.waterDay} puntos por cada día con 8 vasos de agua.</li><li>Los regalitos que te mandan tus amigos también suman.</li>`;
+    renderCloset(); $('#closet').classList.add('open');
+  }
+  function renderCloset() {
+    const w = wal(), av = S.avatar, look = clPreview ? { ...av, [clPreview.slot]: clPreview.id } : av;
+    $('#cl-stage').innerHTML = AV.svg(look, { title: clPreview ? 'Vista previa' : (av.name || 'Tu aguacatito') });
+    $('#cl-name').textContent = av.name || 'Tu aguacatito';
+    $('#cl-meta').innerHTML = `Nivel ${w.level} · <b>${w.balance}</b> pts para gastar`;
+    $('#cl-tabs').innerHTML = C.AVATAR_SLOTS.map(sl => `<button role="tab" aria-selected="${sl.id === clSlot}" data-clslot="${sl.id}" class="${sl.id === clSlot ? 'on' : ''}">${sl.name}</button>`).join('');
+    const crop = ['face', 'eyes', 'hat'].includes(clSlot) ? 'head' : 'full';
+    $('#cl-grid').innerHTML = C.AVATAR_ITEMS[clSlot].map(it => {
+      const own = C.ownsItem(av, clSlot, it.id), on = av[clSlot] === it.id, sel = clPreview && clPreview.slot === clSlot && clPreview.id === it.id;
+      return `<button class="clit ${on ? 'on' : ''} ${sel ? 'sel' : ''} ${own ? '' : 'locked'}" data-clit="${it.id}" aria-pressed="${on}" aria-label="${esc(it.name)}${own ? '' : ` · bloqueado, ${it.cost} puntos`}">
+        <span class="clsv">${AV.svg({ ...av, [clSlot]: it.id }, { crop })}</span><b>${esc(it.name)}</b>
+        <small>${on ? 'Puesto' : own ? (it.cost ? 'Tuyo' : 'Gratis') : `🔒 ${it.cost} pts`}</small></button>`;
+    }).join('');
+    const f = $('#cl-buy');
+    if (clPreview) {
+      const it = C.avatarItem(clPreview.slot, clPreview.id), short = it.cost - w.balance;
+      f.hidden = false; f.disabled = short > 0;
+      f.textContent = short > 0 ? `Te faltan ${short} pts para ${it.name}` : `Desbloquear ${it.name} · ${it.cost} pts`;
+    } else f.hidden = true;
+    const pf = $('#pf-closet'); if (pf) pf.textContent = `Nivel ${w.level} · ${w.balance} pts`;
+  }
+  $('#closet').addEventListener('click', e => {
+    const t = e.target.closest('[data-clslot]'); if (t) { clSlot = t.dataset.clslot; clPreview = null; renderCloset(); return; }
+    const it = e.target.closest('[data-clit]'); if (!it) return;
+    const id = it.dataset.clit;
+    if (C.ownsItem(S.avatar, clSlot, id)) { S.avatar[clSlot] = id; clPreview = null; save(); }
+    else clPreview = { slot: clSlot, id };
+    renderCloset();
+  });
+  $('#cl-buy').onclick = () => {
+    if (!clPreview) return;
+    const r = C.buyItem(S.avatar, clPreview.slot, clPreview.id, wal().balance);
+    if (r.error) return toast(r.error);
+    S.avatar = r.avatar; clPreview = null; save(); renderCloset(); toast('¡Desbloqueado! Ya lo traes puesto.');
+  };
+  $('#cl-back').onclick = () => { $('#closet').classList.remove('open'); render(); };
+  $('#cl-huesito').onclick = () => { $('#closet').classList.remove('open'); openHuesito(); };
+
+  let hsStep = 0, hsDraft = null, hsFirst = true;
+  function openHuesito() {
+    hsStep = 0; hsFirst = !S.avatar.ready; hsDraft = C.normalizeAvatar(S.avatar);
+    $('#hs-chat').innerHTML = ''; $('#huesito').classList.add('open'); hsSay();
+  }
+  function hsSay() {
+    const st = AV.SCRIPT[hsStep];
+    $('#hs-av').innerHTML = AV.svg(C.normalizeAvatar(hsDraft), { title: 'Tu aguacatito' });
+    $('#hs-face').innerHTML = AV.huesito(st.mood);
+    $('#hs-dots').innerHTML = AV.SCRIPT.map((_, i) => `<i class="${i <= hsStep ? 'on' : ''}"></i>`).join('');
+    let txt = st.say(S.name, hsDraft);
+    if (st.id === 'move' && !hsFirst) txt = '¿Qué te late más para moverte? Te pongo lo que ya tengas en tu clóset.';
+    $('#hs-chat').insertAdjacentHTML('beforeend', `<div class="hsb them"><span class="hsm">${AV.huesito(st.mood)}</span><p>${esc(txt)}</p></div>`);
+    $('#hs-opts').innerHTML = (st.input ? `<input id="hs-name" maxlength="20" placeholder="Ej. Aguacatín" value="${esc(hsDraft.name || '')}" aria-label="Nombre de tu aguacatito">` : '')
+      + st.options.map((o, i) => `<button class="btn ${i ? 'ghost' : ''} block" data-hsopt="${i}">${esc(o.label)}</button>`).join('');
+    const ch = $('#hs-chat'); ch.scrollTop = ch.scrollHeight;
+  }
+  $('#hs-opts').addEventListener('click', e => {
+    const b = e.target.closest('[data-hsopt]'); if (!b) return;
+    const st = AV.SCRIPT[hsStep], o = st.options[+b.dataset.hsopt];
+    let reply = o.label;
+    if (st.input) { hsDraft.name = $('#hs-name').value.replace(/[<>]/g, '').trim().slice(0, 20) || 'Aguacatito'; reply = hsDraft.name; }
+    if (o.gift && hsFirst) hsDraft = C.grantItem(hsDraft, o.gift[0], o.gift[1]);
+    Object.assign(hsDraft, o.set);
+    hsDraft = C.normalizeAvatar(hsDraft);
+    $('#hs-opts').innerHTML = '';
+    $('#hs-chat').insertAdjacentHTML('beforeend', `<div class="hsb me"><p>${esc(reply)}</p></div>`);
+    if (o.then) {
+      $('#huesito').classList.remove('open');
+      if (o.then === 'closet') openCloset('hat'); else render();
+      return;
+    }
+    hsStep++;
+    if (hsStep === AV.SCRIPT.length - 1) { S.avatar = C.normalizeAvatar({ ...hsDraft, ready: true }); save(); }
+    setTimeout(hsSay, 420);
+  });
+  $('#hs-close').onclick = () => { $('#huesito').classList.remove('open'); render(); };
+
+  /* Ánimos: regalos recibidos suman al clóset (una sola vez por ánimo). */
+  function creditCheers(v) {
+    if (!v || !Array.isArray(v.inbox)) return;
+    let n = 0, pts = 0;
+    v.inbox.forEach(c => {
+      if (!c || !c.id || S.avatar.seenCheers.includes(c.id)) return;
+      S.avatar.seenCheers.push(c.id); n++;
+      const val = Math.max(0, Math.min(25, Number(c.value) || 0)); S.avatar.bonus += val; pts += val;
+    });
+    if (n) { S.avatar.seenCheers = S.avatar.seenCheers.slice(-200); save(); toast(`Te mandaron ${plural(n, 'ánimo', 'ánimos')}${pts ? ` · +${pts} pts` : ''}`); }
+  }
+  function inboxCard(list) {
+    return `<div class="card inbox" style="margin-bottom:12px"><div class="eyebrow" style="margin-bottom:6px">Ánimos para ti</div>${list.slice().reverse().map(c => {
+      const g = c.gift && C.GIFTS.find(x => x.id === c.gift);
+      return `<div class="ibx"><span class="av">${c.fromAvatar ? AV.svg(c.fromAvatar, { crop: 'head' }) : esc((c.from || '?')[0])}</span><div><b>${esc(c.from || 'Alguien')}</b>${g ? ` te regaló ${g.icon} ${esc(g.name)} <small>+${g.cost} pts</small>` : ''}${c.message ? `<p>${esc(c.message)}</p>` : ''}</div></div>`;
+    }).join('')}<button class="btn block" data-cheer-ok style="margin-top:8px">¡Gracias! 💚</button></div>`;
+  }
+  document.addEventListener('click', async e => {
+    const ok = e.target.closest('[data-cheer-ok]');
+    if (ok) {
+      const g = S.groups.find(x => x.code === grpSel), v = grpCache[grpSel]; if (!g || !v) return;
+      const ids = (v.inbox || []).map(c => c.id); v.inbox = []; render();
+      apiCall('POST', `/api/groups/${g.code}/seen`, { ids }, g).catch(() => {});
+      return;
+    }
+    const b = e.target.closest('[data-cheer]'); if (b) cheerSheet({ id: b.dataset.cheer, alias: b.dataset.alias });
+  });
+  function cheerSheet(to) {
+    const g = S.groups.find(x => x.code === grpSel), b = $('#gs-body'), bal = wal().balance;
+    let msg = '', gift = null;
+    b.innerHTML = `<div class="eyebrow">Para ${esc(to.alias)}</div><h3 class="serif" style="font-size:28px;font-weight:500">Manda un ánimo</h3>
+      <label>Mensaje</label><div class="chips2" id="ch-msgs">${C.CHEERS.map((m, i) => `<button type="button" data-chm="${i}" aria-pressed="false">${esc(m)}</button>`).join('')}</div>
+      <input id="ch-txt" maxlength="120" placeholder="O escribe el tuyo" style="margin-top:10px" aria-label="Mensaje propio">
+      <label>Regalito <span style="text-transform:none;letter-spacing:0;font-weight:500">· tienes ${bal} pts</span></label>
+      <div class="gifts" id="ch-gifts">${C.GIFTS.map(x => `<button type="button" data-chg="${x.id}" aria-pressed="false" ${x.cost > bal ? 'disabled' : ''}><span aria-hidden="true">${x.icon}</span><b>${esc(x.name)}</b><small>${x.cost} pts</small></button>`).join('')}</div>
+      <p class="muted" style="font-size:11.5px;margin-top:10px">El regalito se descuenta de tus puntos del clóset y se suma a los de ${esc(to.alias)}. No cambia el ranking de la semana.</p>
+      <button class="btn block" id="ch-send" style="margin-top:14px" disabled>Enviar</button><button class="btn ghost block" id="gs-cancel" style="margin-top:10px">Cancelar</button>`;
+    const upd = () => { $('#ch-send').disabled = !(msg.trim().length >= 2 || gift); };
+    $('#ch-msgs').onclick = e => { const x = e.target.closest('[data-chm]'); if (!x) return; b.querySelectorAll('[data-chm]').forEach(y => y.setAttribute('aria-pressed', String(y === x))); msg = C.CHEERS[+x.dataset.chm]; $('#ch-txt').value = ''; upd(); };
+    $('#ch-txt').oninput = e => { msg = e.target.value; b.querySelectorAll('[data-chm]').forEach(y => y.setAttribute('aria-pressed', 'false')); upd(); };
+    $('#ch-gifts').onclick = e => { const x = e.target.closest('[data-chg]'); if (!x || x.disabled) return; gift = gift === x.dataset.chg ? null : x.dataset.chg; b.querySelectorAll('[data-chg]').forEach(y => y.setAttribute('aria-pressed', String(y.dataset.chg === gift))); upd(); };
+    $('#ch-send').onclick = async () => {
+      const gi = gift && C.GIFTS.find(x => x.id === gift);
+      if (gi && wal().balance < gi.cost) return toast('No te alcanzan los puntos');
+      $('#ch-send').disabled = true;
+      try {
+        await apiCall('POST', `/api/groups/${g.code}/cheer`, { to: to.id, message: msg.trim(), gift }, g);
+        if (gi) { S.avatar.spent += gi.cost; save(); }
+        $('#grp-sheet').classList.remove('open'); toast(`¡Ánimo enviado a ${to.alias}!`); render();
+      } catch (err) { $('#ch-send').disabled = false; toast(err.message === 'offline' ? 'Sin conexión con el servidor de grupos' : err.message); }
+    };
+    $('#gs-cancel').onclick = () => $('#grp-sheet').classList.remove('open');
+    $('#grp-sheet').classList.add('open');
+  }
+
   function render() {
     try {
       ({ hoy: renderHoy, entrenar: renderEntrenar, nutricion: renderNutricion, progreso: renderProgreso, perfil: renderPerfil, objetivos: renderObjetivos, recetario: renderRecetario, registros: renderRegistros, grupos: renderGrupos })[current]();
